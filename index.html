@@ -1,0 +1,1407 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>FLORBlanca - Floreria Online Cancun</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --bg:#f5f0ea;--bg2:#ede6db;--bg3:#faf7f2;
+  --text:#1a1108;--mid:#7a6a52;--mute:#a89878;
+  --gold:#9a7e52;--border:#d8cdbf;--dark:#1a1108;
+}
+html{scroll-behavior:smooth;}
+body{font-family:'Jost',sans-serif;background:var(--bg);color:var(--text);-webkit-font-smoothing:antialiased;}
+
+.nav{position:sticky;top:0;z-index:200;display:flex;align-items:center;justify-content:space-between;padding:1rem 2.5rem;border-bottom:.5px solid var(--border);background:rgba(245,240,234,.96);backdrop-filter:blur(10px);}
+.logo{font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:400;letter-spacing:.04em;color:var(--text);text-decoration:none;display:flex;align-items:baseline;gap:2px;}
+.logo em{font-style:italic;font-weight:300;}
+.logo-sub{font-size:8.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--mute);margin-left:8px;align-self:center;}
+.nav-links{display:flex;gap:2rem;}
+.nav-links a{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--mid);text-decoration:none;cursor:pointer;transition:color .2s;}
+.nav-links a:hover{color:var(--text);}
+.btn-wa-nav{font-family:'Jost',sans-serif;font-size:10px;letter-spacing:.12em;text-transform:uppercase;padding:8px 18px;background:var(--dark);color:var(--bg);border:none;border-radius:2px;cursor:pointer;}
+
+.hero{display:grid;grid-template-columns:50% 50%;min-height:520px;border-bottom:.5px solid var(--border);}
+.hero-text{padding:4rem 3.5rem;display:flex;flex-direction:column;justify-content:center;}
+.eyebrow{font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);margin-bottom:1.4rem;}
+.hero h1{font-family:'Cormorant Garamond',serif;font-size:64px;font-weight:300;line-height:1.1;margin-bottom:1.2rem;}
+.hero h1 em{font-style:italic;color:var(--gold);}
+.hero-desc{font-size:16px;color:var(--mid);line-height:1.9;max-width:420px;margin-bottom:2.2rem;}
+.cta-row{display:flex;gap:10px;flex-wrap:wrap;}
+.btn-p{font-family:'Jost',sans-serif;font-size:11px;letter-spacing:.13em;text-transform:uppercase;padding:13px 28px;background:var(--dark);color:var(--bg);border:none;border-radius:2px;cursor:pointer;text-decoration:none;display:inline-block;}
+.btn-o{font-family:'Jost',sans-serif;font-size:11px;letter-spacing:.13em;text-transform:uppercase;padding:13px 28px;background:transparent;color:var(--text);border:.5px solid var(--text);border-radius:2px;cursor:pointer;text-decoration:none;display:inline-block;}
+.btn-o:hover{background:var(--text);color:var(--bg);}
+.hero-visual{background:var(--bg2);overflow:hidden;position:relative;}
+
+/* SLIDESHOW */
+.slideshow{position:relative;width:100%;height:100%;}
+.slide{
+  position:absolute;top:0;left:0;
+  width:100%;height:100%;
+  opacity:0;
+  transition:opacity 1s ease;
+}
+.slide.active{opacity:1;}
+.slide img{width:100%;height:100%;object-fit:cover;display:block;}
+
+.trust{display:flex;justify-content:center;gap:3rem;padding:1.1rem 2rem;background:var(--dark);flex-wrap:wrap;}
+.ti{display:flex;align-items:center;gap:9px;color:#c4b090;font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;}
+
+.wrap{max-width:1060px;margin:0 auto;padding:4rem 2.5rem;}
+.wrap-sm{max-width:1060px;margin:0 auto;padding:3rem 2.5rem;}
+
+.build-header{text-align:center;margin-bottom:3rem;}
+.build-header h2{font-family:'Cormorant Garamond',serif;font-size:36px;font-weight:300;margin-bottom:.5rem;}
+.build-header p{font-size:13.5px;color:var(--mid);line-height:1.7;}
+.build-layout{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem;align-items:start;}
+
+.step{margin-bottom:1.75rem;}
+.step-label{font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:.85rem;display:flex;align-items:center;gap:10px;}
+.step-label::after{content:'';flex:1;height:.5px;background:var(--border);}
+.step-num{width:22px;height:22px;border-radius:50%;background:var(--dark);color:var(--bg);font-size:10px;font-weight:500;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.step-num-alt{width:22px;height:22px;border-radius:50%;border:.5px solid var(--gold);color:var(--gold);font-size:10px;font-weight:500;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;}
+
+.obtn{display:flex;flex-direction:column;align-items:center;gap:4px;padding:11px 7px;border:.5px solid var(--border);border-radius:4px;background:var(--bg3);cursor:pointer;font-family:'Jost',sans-serif;font-size:10.5px;color:var(--mid);transition:all .18s;text-align:center;line-height:1.3;}
+.obtn .oi{font-size:22px;line-height:1;}
+.obtn .osub{font-size:9px;color:var(--mute);margin-top:1px;}
+.obtn:hover{border-color:#a08060;color:var(--text);}
+.obtn.sel{border-color:#8a6e46;background:#f5ede0;color:#5a3a10;}
+
+.qty-grid{display:flex;flex-wrap:wrap;gap:7px;}
+.qbtn{font-family:'Jost',sans-serif;font-size:11px;padding:7px 14px;border:.5px solid var(--border);border-radius:20px;background:var(--bg3);cursor:pointer;color:var(--mid);transition:all .18s;white-space:nowrap;}
+.qbtn:hover{border-color:#a08060;color:var(--text);}
+.qbtn.sel{border-color:#8a6e46;background:#f5ede0;color:#5a3a10;font-weight:500;}
+
+.flor-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;}
+.fbtn{display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 6px;border:.5px solid var(--border);border-radius:4px;background:var(--bg3);cursor:pointer;font-family:'Jost',sans-serif;font-size:10.5px;color:var(--mid);transition:all .18s;text-align:center;}
+.fbtn .fi{font-size:20px;}
+.fbtn:hover{border-color:#a08060;color:var(--text);}
+.fbtn.sel{border-color:#8a6e46;background:#f5ede0;color:#5a3a10;}
+
+/* PREVIEW */
+.pwrap{position:sticky;top:80px;}
+.pcard{border:.5px solid var(--border);border-radius:6px;overflow:hidden;background:var(--bg3);}
+.pcanvas{width:100%;height:340px;position:relative;overflow:hidden;background:var(--bg2);}
+.pcanvas img.real-photo{width:100%;height:100%;object-fit:cover;display:none;opacity:0;transition:opacity .35s;}
+.pcanvas img.real-photo.visible{display:block;opacity:1;}
+.pcanvas svg.fallback{width:100%;height:100%;position:absolute;top:0;left:0;}
+.pcanvas svg.fallback.hidden{display:none;}
+.live-b{position:absolute;top:11px;right:11px;font-size:9px;letter-spacing:.14em;text-transform:uppercase;background:var(--bg3);color:var(--gold);padding:4px 10px;border-radius:2px;border:.5px solid #c8a87a;z-index:5;}
+.match-b{position:absolute;top:11px;left:11px;font-size:9px;letter-spacing:.1em;text-transform:uppercase;background:#3a7030;color:#fff;padding:4px 10px;border-radius:2px;z-index:5;display:none;}
+.match-b.visible{display:block;}
+.pbody{padding:1.4rem 1.6rem;}
+.pname{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:400;margin-bottom:4px;}
+.pdesc{font-size:12.5px;color:var(--mute);line-height:1.65;margin-bottom:1rem;}
+.pchips{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:1.2rem;}
+.pc{font-size:10.5px;padding:3px 10px;background:var(--bg2);color:#7a5a30;border-radius:2px;}
+.price-row{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:1.1rem;}
+.pm{font-size:28px;font-weight:500;}
+.pnn{font-size:11px;color:var(--mute);margin-top:2px;}
+.stars{font-size:12px;color:#c09030;}
+.sn{font-size:10.5px;color:var(--mute);text-align:right;}
+.btnadd{width:100%;padding:13px;background:var(--dark);color:var(--bg);border:none;border-radius:2px;font-family:'Jost',sans-serif;font-size:11.5px;letter-spacing:.13em;text-transform:uppercase;cursor:pointer;margin-bottom:8px;}
+.btnwa{width:100%;padding:11px;background:transparent;color:#3a7030;border:.5px solid #3a7030;border-radius:2px;font-family:'Jost',sans-serif;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;}
+.btnwa:hover{background:#f0f8ee;}
+
+/* ENVELOPE */
+.envelope-wrap{
+  display:flex;flex-direction:column;align-items:stretch;
+  padding:.75rem 0;
+  width:100%;
+}
+.envelope-hint{
+  font-size:11px;color:var(--mute);text-align:center;
+  margin-bottom:.75rem;letter-spacing:.04em;line-height:1.6;
+}
+/* Espacio reservado arriba para que la carta suba sin tapar nada */
+.envelope-scene{
+  position:relative;
+  width:100%;
+  padding-top:115px;
+  perspective:600px;
+}
+.env-body{
+  position:relative;
+  width:100%;
+  height:220px;
+}
+.env-base{
+  position:absolute;bottom:0;left:0;z-index:2;
+  display:block;width:100%;
+}
+.env-flap-wrap{
+  position:absolute;top:0;left:0;width:100%;height:165px;
+  transform-origin:top center;
+  transform:rotateX(0deg);
+  transform-style:preserve-3d;
+  transition:transform .55s cubic-bezier(.4,0,.2,1);
+  z-index:6;pointer-events:none;
+}
+.env-flap-wrap.open{transform:rotateX(-180deg);}
+.env-flap-front{
+  position:absolute;top:0;left:0;width:100%;height:100%;
+  backface-visibility:hidden;
+}
+.env-seal{
+  position:absolute;bottom:60px;left:50%;
+  transform:translateX(-50%);
+  z-index:7;
+  transition:opacity .25s,transform .25s;
+  pointer-events:none;
+}
+.env-seal.hidden{opacity:0;transform:translateX(-50%) scale(.4);}
+
+/* Carta — mismo ancho que el sobre */
+.env-letter{
+  position:absolute;
+  bottom:16px;left:50%;
+  transform:translateX(-50%) translateY(10px);
+  width:92%;
+  background:#faf7f2;
+  border:.5px solid #d8cdbf;
+  border-radius:2px;
+  box-shadow:0 4px 20px rgba(0,0,0,.10);
+  z-index:4;
+  opacity:0;
+  transition:transform .52s cubic-bezier(.4,0,.2,1) .2s,
+               opacity .4s ease .15s;
+  pointer-events:none;
+  overflow:hidden;
+}
+.env-letter.open{
+  transform:translateX(-50%) translateY(-100px);
+  opacity:1;
+  pointer-events:all;
+}
+.letter-inner{padding:1rem 1.4rem;}
+.letter-header{
+  display:flex;align-items:center;justify-content:space-between;
+  margin-bottom:.75rem;border-bottom:.5px solid var(--border);padding-bottom:.5rem;
+}
+.letter-brand{font-family:'Cormorant Garamond',serif;font-size:14px;font-style:italic;color:var(--gold);letter-spacing:.06em;}
+.letter-subtitle{font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);}
+.carta-textarea{
+  width:100%;min-height:90px;max-height:130px;
+  border:none;outline:none;resize:none;
+  font-family:'Cormorant Garamond',serif;
+  font-size:13px;font-style:italic;
+  color:var(--text);background:transparent;line-height:1.75;
+}
+.carta-textarea::placeholder{color:#c4b09a;font-style:italic;}
+.carta-counter{font-size:9.5px;color:var(--mute);text-align:right;margin-top:6px;}
+
+/* Preview carta */
+.carta-preview{
+  width:280px;margin-top:1rem;
+  padding:1rem 1.25rem;
+  background:var(--bg3);
+  border:.5px solid var(--border);
+  border-radius:4px;
+  display:none;
+}
+.carta-preview-label{font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:.5rem;}
+.carta-preview-text{
+  font-family:'Cormorant Garamond',serif;
+  font-size:14px;font-style:italic;
+  color:var(--text);line-height:1.75;
+  white-space:pre-wrap;word-break:break-word;
+}
+
+/* CATALOG */
+.ctabs{display:flex;border-bottom:.5px solid var(--border);margin-bottom:2.5rem;overflow-x:auto;}
+.ctab{font-family:'Jost',sans-serif;font-size:10.5px;letter-spacing:.15em;text-transform:uppercase;padding:11px 20px;background:transparent;border:none;border-bottom:2px solid transparent;color:var(--mid);cursor:pointer;white-space:nowrap;}
+.ctab:hover{color:var(--text);}
+.ctab.act{border-bottom-color:var(--dark);color:var(--text);}
+.cgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;}
+.ccard{border:.5px solid var(--border);border-radius:4px;overflow:hidden;background:var(--bg3);cursor:pointer;transition:border-color .2s,transform .2s;}
+.ccard:hover{border-color:#8a6e46;transform:translateY(-3px);}
+.cimg{width:100%;height:130px;overflow:hidden;position:relative;}
+.cimg img{width:100%;height:100%;object-fit:cover;}
+.cimg-emoji{width:100%;height:130px;display:flex;align-items:center;justify-content:center;font-size:46px;position:relative;}
+.ctag{position:absolute;top:8px;left:8px;font-size:9px;letter-spacing:.1em;text-transform:uppercase;padding:3px 8px;border-radius:2px;background:var(--dark);color:var(--bg);z-index:2;}
+.cbody{padding:.9rem 1rem;}
+.cname{font-family:'Cormorant Garamond',serif;font-size:16px;font-weight:400;margin-bottom:3px;}
+.cdet{font-size:11px;color:var(--mute);margin-bottom:.5rem;line-height:1.4;}
+.cprice{font-size:13px;font-weight:500;}
+
+.metodo-sec{background:#f0ece4;border-top:.5px solid var(--border);border-bottom:.5px solid var(--border);}
+.mgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:1.5rem;margin-top:2rem;}
+.mcard{text-align:center;}
+.mnum{width:36px;height:36px;border-radius:50%;background:var(--dark);color:var(--bg);font-size:13px;font-weight:500;display:flex;align-items:center;justify-content:center;margin:0 auto .75rem;}
+.mico{font-size:28px;margin-bottom:.5rem;}
+.mcard h4{font-family:'Cormorant Garamond',serif;font-size:14px;font-weight:500;text-transform:uppercase;margin-bottom:.4rem;}
+.mcard p{font-size:11.5px;color:var(--mid);line-height:1.6;}
+
+.conc-sec{background:var(--dark);color:var(--bg);}
+.conc-in{max-width:1060px;margin:0 auto;padding:4rem 2.5rem;}
+.conc-in .eyebrow{color:#c4a068;}
+.conc-in h2{font-family:'Cormorant Garamond',serif;font-size:34px;font-weight:300;margin-bottom:.75rem;}
+.conc-in p.sub{font-size:14px;color:#c4b090;line-height:1.75;max-width:560px;margin-bottom:2.5rem;}
+.ccgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;}
+.cccard{border:.5px solid #3a2c1a;border-radius:4px;padding:1.25rem;background:#221608;}
+.cccard h4{font-family:'Cormorant Garamond',serif;font-size:17px;font-weight:400;color:#e8d4b0;margin-bottom:.5rem;}
+.cccard p{font-size:12.5px;color:#a08060;line-height:1.6;}
+.ccico{font-size:24px;margin-bottom:.75rem;}
+
+.terms-sec{background:#f0ece4;border-top:.5px solid var(--border);}
+.tgrid{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem;margin-top:2rem;}
+.tblock h4{font-family:'Cormorant Garamond',serif;font-size:18px;font-weight:400;margin-bottom:1rem;}
+.tblock ul{list-style:none;display:flex;flex-direction:column;gap:.6rem;}
+.tblock ul li{font-size:12px;color:var(--mid);line-height:1.65;padding-left:16px;position:relative;}
+.tblock ul li::before{content:'-';position:absolute;left:0;color:var(--gold);}
+
+.footer{background:var(--dark);padding:2.5rem;border-top:.5px solid #2a1c0a;}
+.ft{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1.5rem;margin-bottom:1.5rem;}
+.flogo{font-family:'Cormorant Garamond',serif;font-size:20px;color:#c4a068;font-weight:300;}
+.flogo em{font-style:italic;}
+.flogo-sub{font-size:8px;letter-spacing:.18em;text-transform:uppercase;color:#6a5030;margin-top:2px;}
+.fcontact{display:flex;gap:1.5rem;flex-wrap:wrap;}
+.fci{display:flex;align-items:center;gap:7px;font-size:12px;color:#a08060;text-decoration:none;}
+.flinks{display:flex;gap:1.75rem;}
+.flinks a{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#6a5030;cursor:pointer;text-decoration:none;}
+.flinks a:hover{color:#c4a068;}
+.fb{border-top:.5px solid #2a1c0a;padding-top:1rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem;}
+.fcp{font-size:10px;color:#4a3018;}
+
+/* ── CARRITO FLOTANTE ── */
+.cart-fab{
+  position:fixed;bottom:28px;right:28px;z-index:300;
+  width:52px;height:52px;border-radius:50%;
+  background:var(--dark);color:var(--bg);
+  border:none;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 4px 20px rgba(0,0,0,.25);
+  transition:transform .2s;
+}
+.cart-fab:hover{transform:scale(1.08);}
+.cart-fab svg{width:22px;height:22px;}
+.cart-badge{
+  position:absolute;top:-4px;right:-4px;
+  width:20px;height:20px;border-radius:50%;
+  background:#c4a068;color:#1a1108;
+  font-size:11px;font-weight:500;
+  display:none;align-items:center;justify-content:center;
+  font-family:'Jost',sans-serif;
+}
+.cart-badge.show{display:flex;}
+
+.cart-panel{
+  position:fixed;bottom:90px;right:28px;z-index:299;
+  width:340px;max-height:70vh;
+  background:var(--bg3);
+  border:.5px solid var(--border);
+  border-radius:8px;
+  box-shadow:0 8px 40px rgba(0,0,0,.18);
+  display:flex;flex-direction:column;
+  transform:translateY(20px) scale(.96);
+  opacity:0;pointer-events:none;
+  transition:transform .25s ease, opacity .2s ease;
+  overflow:hidden;
+}
+.cart-panel.open{
+  transform:translateY(0) scale(1);
+  opacity:1;pointer-events:all;
+}
+.cart-panel-header{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:1rem 1.25rem;
+  border-bottom:.5px solid var(--border);
+  flex-shrink:0;
+}
+.cart-panel-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:18px;font-weight:400;
+}
+.cart-panel-close{
+  background:none;border:none;cursor:pointer;
+  color:var(--mid);font-size:18px;line-height:1;padding:2px 6px;
+}
+.cart-panel-close:hover{color:var(--text);}
+.cart-items{
+  overflow-y:auto;flex:1;padding:.75rem 1.25rem;
+  display:flex;flex-direction:column;gap:.75rem;
+}
+.cart-empty{
+  text-align:center;padding:2rem 1rem;
+  font-size:13px;color:var(--mute);
+  font-family:'Cormorant Garamond',serif;
+  font-style:italic;
+}
+.cart-item{
+  display:flex;align-items:flex-start;gap:.75rem;
+  padding:.875rem 1rem;
+  background:var(--bg);
+  border:.5px solid var(--border);
+  border-radius:4px;
+  position:relative;
+}
+.cart-item-icon{
+  width:40px;height:40px;border-radius:2px;
+  background:var(--bg2);
+  display:flex;align-items:center;justify-content:center;
+  font-size:20px;flex-shrink:0;
+  overflow:hidden;
+}
+.cart-item-icon img{width:100%;height:100%;object-fit:cover;}
+.cart-item-info{flex:1;min-width:0;}
+.cart-item-name{
+  font-family:'Cormorant Garamond',serif;
+  font-size:14px;font-weight:400;
+  margin-bottom:3px;color:var(--text);
+}
+.cart-item-detail{font-size:10.5px;color:var(--mute);line-height:1.5;}
+.cart-item-price{
+  font-size:14px;font-weight:500;
+  color:var(--text);white-space:nowrap;
+  margin-top:4px;
+}
+.cart-item-carta{
+  font-size:10.5px;color:var(--gold);
+  font-style:italic;margin-top:3px;
+  font-family:'Cormorant Garamond',serif;
+}
+.cart-item-del{
+  position:absolute;top:8px;right:8px;
+  background:none;border:none;cursor:pointer;
+  color:var(--mute);font-size:14px;line-height:1;
+  padding:2px 5px;border-radius:2px;
+  transition:color .15s,background .15s;
+}
+.cart-item-del:hover{color:#c03040;background:#fce8e8;}
+.cart-footer{
+  padding:1rem 1.25rem;
+  border-top:.5px solid var(--border);
+  flex-shrink:0;
+}
+.cart-total-row{
+  display:flex;justify-content:space-between;
+  align-items:baseline;margin-bottom:1rem;
+}
+.cart-total-label{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--mid);}
+.cart-total-price{font-size:22px;font-weight:500;}
+.cart-wa-btn{
+  width:100%;padding:12px;
+  background:#1a7030;color:#fff;
+  border:none;border-radius:2px;
+  font-family:'Jost',sans-serif;
+  font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;
+  cursor:pointer;transition:opacity .2s;
+}
+.cart-wa-btn:hover{opacity:.85;}
+.cart-clear-btn{
+  width:100%;padding:9px;margin-top:7px;
+  background:transparent;color:var(--mute);
+  border:.5px solid var(--border);border-radius:2px;
+  font-family:'Jost',sans-serif;
+  font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;
+  cursor:pointer;transition:all .2s;
+}
+.cart-clear-btn:hover{border-color:#c03040;color:#c03040;}
+
+@keyframes cartBounce{
+  0%{transform:scale(1);}
+  40%{transform:scale(1.3);}
+  70%{transform:scale(.9);}
+  100%{transform:scale(1);}
+}
+.cart-fab.bounce{animation:cartBounce .4s ease;}
+
+hr.d{border:none;border-top:.5px solid var(--border);}
+.hidden{display:none!important;}
+
+@media(max-width:900px){
+  .hero{grid-template-columns:1fr;}
+  .hero-visual{height:260px;}
+  .hero h1{font-size:36px;}
+  .build-layout{grid-template-columns:1fr;}
+  .pwrap{position:static;}
+  .cgrid{grid-template-columns:repeat(2,1fr);}
+  .mgrid{grid-template-columns:repeat(3,1fr);}
+  .ccgrid{grid-template-columns:1fr 1fr;}
+  .tgrid{grid-template-columns:1fr;}
+  .nav-links{display:none;}
+  .ft{flex-direction:column;align-items:flex-start;}
+}
+@media(max-width:520px){
+  .nav{padding:1rem 1.25rem;}
+  .hero-text{padding:2.5rem 1.25rem;}
+  .wrap,.wrap-sm{padding:2.5rem 1.25rem;}
+  .cgrid{grid-template-columns:1fr 1fr;}
+  .mgrid{grid-template-columns:1fr 1fr;}
+  .flor-grid{grid-template-columns:repeat(2,1fr);}
+}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);}}
+.hero-text{animation:fadeUp .7s ease both;}
+.hero-visual{animation:fadeUp .9s .12s ease both;}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <a class="logo" href="#">FLOR<em>Blanca</em><span class="logo-sub">Floreria Online · Cancun</span></a>
+  <div class="nav-links">
+    <a href="#builder">Disena tu arreglo</a>
+    <a href="#catalogo">Catalogo</a>
+    <a href="#chocboxes">Chocolate in Boxes</a>
+    <a href="#concierge">Concierge</a>
+    <a href="#contacto">Contacto</a>
+  </div>
+  <button class="btn-wa-nav" onclick="window.open('https://wa.me/529987666959')">WhatsApp</button>
+</nav>
+
+<section class="hero">
+  <div class="hero-text">
+    <p class="eyebrow">Floreria Online · Cancun · Envio mismo dia</p>
+    <h1>Flores que<br><em>hablan</em><br>por ti</h1>
+    <p class="hero-desc">Arreglos artesanales elaborados con flores frescas premium. Cada creacion es unica, entregada con la elegancia que distingue a Flor Blanca.</p>
+    <div class="cta-row">
+      <a href="#builder" class="btn-p">Disena tu arreglo</a>
+      <a href="#catalogo" class="btn-o">Ver catalogo</a>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="slideshow" id="heroSlideshow"></div>
+  </div>
+</section>
+
+<div class="trust">
+  <div class="ti">Flores 100% naturales</div>
+  <div class="ti">Entrega mismo dia</div>
+  <div class="ti">Arreglos premium artesanales</div>
+  <div class="ti">Cancun 10am - 7pm</div>
+  <div class="ti">Transferencia o deposito</div>
+</div>
+
+<section id="builder" class="wrap">
+  <div class="build-header">
+    <p class="eyebrow" style="text-align:center;">Constructor personalizado</p>
+    <h2>Disena tu arreglo ideal</h2>
+    <p>Elige tipo, forma, cantidad y flores. Ve la foto real de tu creacion en tiempo real.</p>
+  </div>
+  <div class="build-layout">
+    <div>
+
+      <div class="step">
+        <p class="step-label"><span class="step-num">1</span>Tipo de arreglo</p>
+        <div class="g2" id="s1">
+          <button class="obtn sel" onclick="fnSetS1(this,'box')">
+            <span class="oi">&#127873;</span><strong>Flower Box</strong><span class="osub">Caja con tapa</span>
+          </button>
+          <button class="obtn" onclick="fnSetS1(this,'ramo')">
+            <span class="oi">&#128144;</span><strong>Ramo / Bouquet</strong><span class="osub">Envoltura artesanal</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="step" id="paso2-box">
+        <p class="step-label"><span class="step-num">2</span>Forma de la caja</p>
+        <div class="g3" id="s2box">
+          <button class="obtn sel" onclick="fnSetForma(this,'redonda')">
+            <span class="oi">&#11093;</span><strong>Redonda</strong><span class="osub">Hat box cilindrica</span>
+          </button>
+          <button class="obtn" onclick="fnSetForma(this,'cuadrada')">
+            <span class="oi">&#11036;</span><strong>Cuadrada</strong><span class="osub">Caja rectangular</span>
+          </button>
+          <button class="obtn" onclick="fnSetForma(this,'corazon')">
+            <span class="oi">&#129977;</span><strong>Corazon</strong><span class="osub">Forma corazon</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="step" id="paso2b-box">
+        <p class="step-label"><span class="step-num-alt">2b</span>Color de caja</p>
+        <div class="g3" id="s2color">
+          <button class="obtn sel" onclick="fnSetColorCaja(this,'negra')">
+            <span class="oi">&#11035;</span><strong>Negra</strong><span class="osub">Premium</span>
+          </button>
+          <button class="obtn" onclick="fnSetColorCaja(this,'blanca')">
+            <span class="oi">&#11036;</span><strong>Blanca</strong><span class="osub">Satinada</span>
+          </button>
+          <button class="obtn" onclick="fnSetColorCaja(this,'rosa')">
+            <span class="oi">&#129977;</span><strong>Rosa</strong><span class="osub">Solo corazon</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="step hidden" id="paso2-ramo">
+        <p class="step-label"><span class="step-num">2</span>Tipo de envoltura</p>
+        <div class="g2" id="s2ramo">
+          <button class="obtn sel" onclick="fnSetEnvoltura(this,'crema')">
+            <span class="oi">&#128218;</span><strong>Papel crema</strong><span class="osub">Estilo Flor Blanca</span>
+          </button>
+          <button class="obtn" onclick="fnSetEnvoltura(this,'kraft')">
+            <span class="oi">&#128230;</span><strong>Papel kraft</strong><span class="osub">Acabado natural</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="step">
+        <p class="step-label"><span class="step-num">3</span>Cantidad de flores <span style="font-size:9px;color:var(--mute);font-weight:300;margin-left:4px;">segun disponibilidad</span></p>
+        <div class="qty-grid" id="s3qty"></div>
+      </div>
+
+      <div class="step">
+        <p class="step-label"><span class="step-num">4</span>Gama de colores <span style="font-size:9px;color:var(--mute);font-weight:300;margin-left:4px;">selecciona tu combinacion</span></p>
+        <div class="flor-grid" id="s4flores"></div>
+      </div>
+
+      <div class="step">
+        <p class="step-label"><span class="step-num">5</span>Personalizacion de carta</p>
+
+        <div class="envelope-wrap" id="envelope-wrap"
+          onmouseenter="fnOpenEnvelope()"
+          onmouseleave="fnCheckClose()">
+
+          <p class="envelope-hint">Pasa el cursor sobre el sobre para abrirlo<br>y escribe tu dedicatoria personal</p>
+
+          <div class="envelope-scene">
+            <div class="env-body">
+
+              <div class="env-letter" id="env-letter">
+                <div class="letter-inner">
+                  <div class="letter-header">
+                    <span class="letter-brand">Flor Blanca</span>
+                    <span class="letter-subtitle">dedicatoria</span>
+                  </div>
+                  <textarea
+                    id="carta-text"
+                    class="carta-textarea"
+                    placeholder="Escribe tu mensaje aqui..."
+                    maxlength="300"
+                    oninput="fnUpdateCarta(this)"
+                    onclick="fnOpenEnvelope()"
+                  ></textarea>
+                  <div class="carta-counter"><span id="carta-count">0</span>/300</div>
+                </div>
+              </div>
+
+              <svg class="env-base" viewBox="0 0 280 220" width="100%" height="220" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="0" y="0" width="280" height="220" fill="#faf7f2" stroke="#d8cdbf" stroke-width="1"/>
+                <polygon points="0,0 120,110 0,220" fill="#ede6db" stroke="#d8cdbf" stroke-width=".5"/>
+                <polygon points="280,0 160,110 280,220" fill="#e8e0d0" stroke="#d8cdbf" stroke-width=".5"/>
+                <polygon points="0,220 280,220 140,118" fill="#f0ece4" stroke="#d8cdbf" stroke-width=".5"/>
+              </svg>
+
+              <div class="env-flap-wrap" id="env-flap">
+                <div class="env-flap-front">
+                  <svg viewBox="0 0 280 165" width="100%" height="165" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+                    <polygon points="0,0 280,0 140,155" fill="#f5f2ec" stroke="#d8cdbf" stroke-width="1"/>
+                  </svg>
+                </div>
+              </div>
+
+              <div class="env-seal" id="env-seal">
+                <svg viewBox="0 0 44 44" width="44" height="44" xmlns="http://www.w3.org/2000/svg">
+                  <circle cx="22" cy="22" r="20" fill="#c4a068"/>
+                  <circle cx="22" cy="22" r="16" fill="#b8904a"/>
+                  <circle cx="22" cy="22" r="12" fill="#c4a068"/>
+                  <text x="22" y="27" text-anchor="middle" font-family="Cormorant Garamond,serif" font-size="12" fill="#f5ede0" font-style="italic">FB</text>
+                </svg>
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+
+    <div class="pwrap">
+      <div class="pcard">
+        <div class="pcanvas">
+          <span class="live-b" id="live-badge">Vista previa en vivo</span>
+          <span class="match-b" id="match-badge">Foto real</span>
+          <img class="real-photo" id="real-photo" src="" alt="Arreglo Flor Blanca"/>
+          <svg class="fallback" id="psvg" viewBox="0 0 320 340" xmlns="http://www.w3.org/2000/svg"></svg>
+        </div>
+        <div class="pbody">
+          <p class="pname" id="pn">Flower Box Redonda Negra</p>
+          <p class="pdesc" id="pd">50 rosas blancas en caja negra cilindrica con el sello Flor Blanca.</p>
+          <div class="pchips" id="pc"></div>
+          <div class="price-row">
+            <div><div class="pm" id="pp">$4,990 MXN</div><div class="pnn">+ envio precio por WhatsApp</div></div>
+            <div><div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><div class="sn">4.9 resenas</div></div>
+          </div>
+          <button class="btnadd" onclick="fnAddToCart()">Agregar al carrito</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="d"/>
+
+<section class="metodo-sec">
+  <div class="wrap-sm">
+    <p class="eyebrow">Como funciona</p>
+    <h2 style="font-family:'Cormorant Garamond',serif;font-size:30px;font-weight:300;margin-bottom:.3rem;">Metodo de compra</h2>
+    <p style="font-size:13.5px;color:var(--mid);">Simple, elegante y seguro</p>
+    <div class="mgrid">
+      <div class="mcard"><div class="mnum">1</div><div class="mico">&#128241;</div><h4>Elige tu arreglo</h4><p>Descubre nuestras creaciones y selecciona el diseno que refleje la esencia del momento.</p></div>
+      <div class="mcard"><div class="mnum">2</div><div class="mico">&#128140;</div><h4>Personaliza</h4><p>Ajusta el tamano, la gama y agrega una dedicatoria especial para hacerlo unico.</p></div>
+      <div class="mcard"><div class="mnum">3</div><div class="mico">&#128722;</div><h4>Confirma</h4><p>Contactanos por WhatsApp o Instagram para verificar disponibilidad y coordinar entrega.</p></div>
+      <div class="mcard"><div class="mnum">4</div><div class="mico">&#128179;</div><h4>Realiza tu pago</h4><p>Transferencia bancaria o deposito. Tu arreglo queda reservado al completar el pago total.</p></div>
+      <div class="mcard"><div class="mnum">5</div><div class="mico">&#127800;</div><h4>Entrega con estilo</h4><p>Preparado artesanalmente y entregado con la elegancia que distingue a Flor Blanca.</p></div>
+    </div>
+  </div>
+</section>
+
+<hr class="d"/>
+
+<section id="catalogo" style="background:var(--bg);">
+  <div class="wrap">
+    <p class="eyebrow">Catalogo 2026</p>
+    <h2 style="font-family:'Cormorant Garamond',serif;font-size:30px;font-weight:300;margin-bottom:2rem;">Nuestras creaciones</h2>
+    <div class="ctabs">
+      <button class="ctab act" onclick="fnShowCat(this,'boxes')">Flower Boxes</button>
+      <button class="ctab" onclick="fnShowCat(this,'ramos')">Ramos y Bouquets</button>
+      <button class="ctab" onclick="fnShowCat(this,'corazones')">Corazones y Especiales</button>
+      <button class="ctab" onclick="fnShowCat(this,'petite')">Petite Collection</button>
+    </div>
+    <div class="cgrid" id="cat-boxes">
+      <div class="ccard"><div class="cimg"><img src="img/box-negra-redonda-50-rosa-blanca.jpg" alt=""/><span class="ctag">50 rosas</span></div><div class="cbody"><p class="cname">Serenity Bloom</p><p class="cdet">50 rosas blancas caja negra + tarjeta cera</p><p class="cprice">$4,990 MXN</p></div></div>
+      <div class="ccard"><div class="cimg"><img src="img/box-negra-redonda-100-rosa-roja.jpg" alt=""/><span class="ctag">100 rosas</span></div><div class="cbody"><p class="cname">Red Serenity XL</p><p class="cdet">100 rosas rojas caja negra premium</p><p class="cprice">$9,990 MXN</p></div></div>
+      <div class="ccard"><div class="cimg"><img src="img/box-blanca-redonda-60-rosa-orquidea.jpg" alt=""/><span class="ctag">Popular</span></div><div class="cbody"><p class="cname">Pure Bloom</p><p class="cdet">60 rosas + 4 orquideas caja blanca</p><p class="cprice">$5,590 - $7,590 MXN</p></div></div>
+      <div class="ccard"><div class="cimg"><img src="img/box-blanca-redonda-350-rosa-mix.jpg" alt=""/><span class="ctag">Lujo</span></div><div class="cbody"><p class="cname">Grand Bloom XXL</p><p class="cdet">350 rosas mix caja blanca XL</p><p class="cprice">desde $19,590 MXN</p></div></div>
+      <div class="ccard"><div class="cimg"><img src="img/box-blanca-redonda-50-rosa-blanca.jpg" alt=""/></div><div class="cbody"><p class="cname">White Whisper</p><p class="cdet">50 rosas blancas caja blanca</p><p class="cprice">$4,990 - $6,990 MXN</p></div></div>
+      <div class="ccard"><div class="cimg-emoji" style="background:#fef4f0;">&#127801;&#10084;&#127801;</div><div class="cbody"><p class="cname">Rose Garden</p><p class="cdet">Mix de flores 3/4 frontal o 360</p><p class="cprice">$9,990 - $11,990 MXN</p></div></div>
+      <div class="ccard"><div class="cimg-emoji" style="background:#1a1108;">&#127801;&#127801;&#127801;</div><div class="cbody"><p class="cname">Red Garden</p><p class="cdet">Rosas rojas color a eleccion</p><p class="cprice">$9,390 - $11,390 MXN</p></div></div>
+      <div class="ccard"><div class="cimg-emoji" style="background:#fdf5f0;">&#127801;&#127800;</div><div class="cbody"><p class="cname">Blanca Petite Box</p><p class="cdet">Rosas, claveles y orquideas</p><p class="cprice">$2,890 MXN</p></div></div>
+    </div>
+    <div class="cgrid hidden" id="cat-ramos">
+      <div class="ccard"><div class="cimg"><img src="img/ramo-crema-24-rosa-clavel.jpg" alt=""/><span class="ctag">Popular</span></div><div class="cbody"><p class="cname">Yellow Bouquet</p><p class="cdet">24 rosas + 15 claveles papel crema</p><p class="cprice">$2,390 MXN</p></div></div>
+      <div class="ccard"><div class="cimg"><img src="img/ramo-crema-50-rosa-ohara.jpg" alt=""/></div><div class="cbody"><p class="cname">Heavenly OHara</p><p class="cdet">50 rosas OHara blancas papel crema</p><p class="cprice">$2,990 MXN</p></div></div>
+      <div class="ccard"><div class="cimg-emoji" style="background:#fff0f2;">&#127801;&#10084;&#127801;<span class="ctag">Hot</span></div><div class="cbody"><p class="cname">Red Bouquet</p><p class="cdet">50 a 500 rosas rojas envoltura crema</p><p class="cprice">$1,990 - $18,990 MXN</p></div></div>
+      <div class="ccard"><div class="cimg-emoji" style="background:#fff3f0;">&#127801;&#127807;</div><div class="cbody"><p class="cname">Red Bloom</p><p class="cdet">24 rosas rojas + follaje dolar</p><p class="cprice">$1,490 MXN</p></div></div>
+      <div class="ccard"><div class="cimg-emoji" style="background:#fdf8f2;">&#127800;&#127800;</div><div class="cbody"><p class="cname">Mini Bloom</p><p class="cdet">12 rosas OHara + mini rosa premium</p><p class="cprice">$990 MXN</p></div></div>
+      <div class="ccard"><div class="cimg-emoji" style="background:#fdf6f0;">&#127826;&#127826;</div><div class="cbody"><p class="cname">Royale</p><p class="cdet">Claveles y rosas</p><p class="cprice">$2,990 - $3,690 MXN</p></div></div>
+      <div class="ccard"><div class="cimg-emoji" style="background:#fdf8f2;">&#127800;&#127807;</div><div class="cbody"><p class="cname">Prestige</p><p class="cdet">Rosas premium 3/4 frente o 360</p><p class="cprice">$4,590 - $5,490 MXN</p></div></div>
+      <div class="ccard"><div class="cimg-emoji" style="background:#e8eaf2;">&#127801;&#127801;<span class="ctag">Evento</span></div><div class="cbody"><p class="cname">Flower Room</p><p class="cdet">300 a 2600 rosas decoracion total</p><p class="cprice">$10,990 - $89,990 MXN</p></div></div>
+    </div>
+    <div class="cgrid hidden" id="cat-corazones">
+      <div class="ccard"><div class="cimg"><img src="img/box-blanca-cuadrada-24-rosa-clavel-orquidea.jpg" alt=""/><span class="ctag">Hot</span></div><div class="cbody"><p class="cname">Lovely</p><p class="cdet">5 orquideas + 24 rosas + 30 claveles caja cuadrada blanca</p><p class="cprice">$11,990 MXN</p></div></div>
+      <div class="ccard"><div class="cimg"><img src="img/box-blanca-corazon-60-rosa-mix.jpg" alt=""/></div><div class="cbody"><p class="cname">Rose Heart</p><p class="cdet">60 rosas mix blush caja blanca corazon</p><p class="cprice">$5,590 - $7,590 MXN</p></div></div>
+      <div class="ccard"><div class="cimg-emoji" style="background:#fce8f4;">&#129977;&#129528;</div><div class="cbody"><p class="cname">Beauty Bear</p><p class="cdet">Mix de flores + oso de minirosas</p><p class="cprice">$10,990 MXN</p></div></div>
+      <div class="ccard"><div class="cimg-emoji" style="background:#fff0f3;">&#129977;&#128140;</div><div class="cbody"><p class="cname">Lovely Petite</p><p class="cdet">Rosas caja corazon rosa</p><p class="cprice">$1,690 MXN</p></div></div>
+      <div class="ccard"><div class="cimg-emoji" style="background:#fdf4e8;">&#127801;&#127976;</div><div class="cbody"><p class="cname">Petals Experience</p><p class="cdet">Petalos decoracion habitacion hotel</p><p class="cprice">desde $2,490 MXN</p></div></div>
+      <div class="ccard"><div class="cimg"><img src="img/box-blanca-redonda-350-rosa-mix.jpg" alt=""/><span class="ctag">350 rosas</span></div><div class="cbody"><p class="cname">Grand Bloom XXL</p><p class="cdet">350 rosas mix caja blanca XL</p><p class="cprice">desde $15,990 MXN</p></div></div>
+    </div>
+    <div class="cgrid hidden" id="cat-petite">
+      <div class="ccard"><div class="cimg-emoji" style="background:#fdf6f2;">&#127801;&#127801;<span class="ctag">Petite</span></div><div class="cbody"><p class="cname">Petite Bloom</p><p class="cdet">Rosas caja cuadrada blanca</p><p class="cprice">$990 MXN</p></div></div>
+      <div class="ccard"><div class="cimg-emoji" style="background:#f5f0e8;">&#127801;&#9993;</div><div class="cbody"><p class="cname">Lovely Petite</p><p class="cdet">Rosas con tarjeta y sello de cera</p><p class="cprice">$1,690 MXN</p></div></div>
+      <div class="ccard"><div class="cimg-emoji" style="background:#f5f0e4;">&#127801;</div><div class="cbody"><p class="cname">Just For You</p><p class="cdet">Rosa individual min. 12 piezas</p><p class="cprice">$70 MXN c/u</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="chocboxes" style="background:#f0ece4;border-top:.5px solid var(--border);">
+  <div class="wrap-sm">
+    <p class="eyebrow">Edicion especial</p>
+    <h2 style="font-family:'Cormorant Garamond',serif;font-size:30px;font-weight:300;margin-bottom:.5rem;">Chocolate in Boxes</h2>
+    <p style="font-size:13.5px;color:var(--mid);margin-bottom:2rem;line-height:1.7;">La perfecta combinacion de flores, chocolates y/o bebida premium. Pregunta por disponibilidad.</p>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px;">
+      <div class="ccard"><div class="cimg-emoji" style="background:#fce8f0;font-size:38px;">&#129977;&#127851;</div><div class="cbody"><p class="cname">Pink Love Box</p><p class="cdet">Mini rosas, Ferrero Rocher + vino rosado caja corazon rosa</p><p class="cprice">$1,990 MXN</p></div></div>
+      <div class="ccard"><div class="cimg-emoji" style="background:#fdf5ec;font-size:38px;">&#127801;&#127851;</div><div class="cbody"><p class="cname">Orange Choco Box</p><p class="cdet">Rosas naranjas + Ferrero Rocher caja cilindrica</p><p class="cprice">$1,890 MXN</p></div></div>
+      <div class="ccard"><div class="cimg-emoji" style="background:#fff2f4;font-size:38px;">&#10084;&#129370;</div><div class="cbody"><p class="cname">Kinder and Roses</p><p class="cdet">Rosas rojas + Kinder Surprise caja corazon negra</p><p class="cprice">$2,290 MXN</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="concierge" class="conc-sec">
+  <div class="conc-in">
+    <p class="eyebrow">Servicio exclusivo</p>
+    <h2>Concierge Service</h2>
+    <p class="sub">Un servicio disenado para quienes buscan regalar con distincion. Coordinamos obsequios de marcas exclusivas combinados con nuestros arreglos florales premium en Cancun.</p>
+    <div class="ccgrid">
+      <div class="cccard"><div class="ccico">&#128142;</div><h4>Marcas de lujo</h4><p>Hermes, Cartier, Dior y mas, combinados con arreglos florales premium de alto impacto.</p></div>
+      <div class="cccard"><div class="ccico">&#127801;</div><h4>Arreglos XXL</h4><p>Desde 100 hasta 2,600 rosas para propuestas, celebraciones en hoteles y eventos especiales.</p></div>
+      <div class="cccard"><div class="ccico">&#10024;</div><h4>Logistica completa</h4><p>Entrega en hoteles y residencias exclusivas de Cancun, coordinamos todo con elegancia.</p></div>
+    </div>
+    <div style="margin-top:2rem;"><button class="btn-p" onclick="window.open('https://wa.me/529987666959?text=Hola! Me interesa el Concierge Service de Flor Blanca')">Solicitar Concierge</button></div>
+  </div>
+</section>
+
+<section class="terms-sec">
+  <div class="wrap-sm">
+    <p class="eyebrow">Politicas</p>
+    <h2 style="font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:300;margin-bottom:0;">Terminos y condiciones</h2>
+    <div class="tgrid">
+      <div class="tblock"><h4>Sobre los arreglos</h4><ul>
+        <li>Todas nuestras creaciones se elaboran con flores naturales; pueden existir ligeras variaciones.</li>
+        <li>Cada arreglo es unico, no realizamos copias exactas ni trabajamos en serie.</li>
+        <li>Si alguna flor no esta disponible, se sustituye por otra de igual valor y estetica.</li>
+        <li>Las bases, envoltorios o accesorios pueden variar segun disponibilidad.</li>
+      </ul></div>
+      <div class="tblock"><h4>Cambios y cancelaciones</h4><ul>
+        <li>No se aceptan cancelaciones una vez iniciado el proceso (72 hrs antes).</li>
+        <li>Cambios de fecha, direccion o dedicatoria con minimo 24 hrs de anticipacion.</li>
+        <li>Cancelacion anticipada genera saldo a favor por 30 dias. No hay reembolsos en efectivo.</li>
+      </ul></div>
+      <div class="tblock"><h4>Entregas y horarios</h4><ul>
+        <li>Entregas de lunes a domingo, 10 a.m. a 7 p.m., Cancun.</li>
+        <li>No se garantiza horario exacto; hacemos lo posible por cumplir el rango solicitado.</li>
+        <li>Si la entrega no puede realizarse por causas ajenas, se considera como entregado.</li>
+      </ul></div>
+      <div class="tblock"><h4>Politicas de pago</h4><ul>
+        <li>Todos los pedidos deben estar totalmente pagados para ser programados.</li>
+        <li>Aceptamos transferencia bancaria y deposito.</li>
+        <li>Precios incluyen diseno floral y empaque. Envio varia segun zona.</li>
+        <li>Flor Blanca se reserva el derecho de actualizar precios sin previo aviso.</li>
+      </ul></div>
+    </div>
+  </div>
+</section>
+
+<footer id="contacto" class="footer">
+  <div class="ft">
+    <div><div class="flogo">FLOR<em>Blanca</em></div><div class="flogo-sub">Floreria Online Cancun</div></div>
+    <div class="fcontact">
+      <a class="fci" href="https://instagram.com/florblanca_mx" target="_blank">@florblanca_mx</a>
+      <a class="fci" href="https://wa.me/529987666959" target="_blank">998 766 6959</a>
+      <a class="fci" href="/cdn-cgi/l/email-protection#d2b4bebda0b0beb3bcb1b3b1bebc92b5bfb3bbbefcb1bdbf"><span class="__cf_email__" data-cfemail="690f05061b0b0508070a080a0507290e04080005470a0604">[email&#160;protected]</span></a>
+    </div>
+    <div class="flinks"><a>Catalogo</a><a>Concierge</a><a>Terminos</a><a>Entregas</a></div>
+  </div>
+  <div class="fb">
+    <p class="fcp">2026 Flor Blanca Floreria Online Cancun Todos los derechos reservados</p>
+    <p class="fcp">Hecho con amor en Cancun Mexico</p>
+  </div>
+</footer>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+var PHOTO_MAP = {
+  "box-negra-redonda-50-rosa-blanca":            "img/box-negra-redonda-50-rosa-blanca.jpg",
+  "box-negra-redonda-100-rosa":                  "img/box-negra-redonda-100-rosa-roja.jpg",
+  "box-negra-redonda-100-rosa-roja":             "img/box-negra-redonda-100-rosa-roja.jpg",
+  "box-blanca-redonda-50-rosa-blanca":           "img/box-blanca-redonda-50-rosa-blanca.jpg",
+  "box-blanca-redonda-60-orquidea-rosa":         "img/box-blanca-redonda-60-rosa-orquidea.jpg",
+  "box-blanca-redonda-60-rosa-orquidea":         "img/box-blanca-redonda-60-rosa-orquidea.jpg",
+  "box-blanca-redonda-350-rosa":                 "img/box-blanca-redonda-350-rosa-mix.jpg",
+  "box-blanca-redonda-350-mini-rosa-rosa":       "img/box-blanca-redonda-350-rosa-mix.jpg",
+  "box-blanca-redonda-350-rosa-rosa-ingles":     "img/box-blanca-redonda-350-rosa-mix.jpg",
+  "box-blanca-cuadrada-24-clavel-orquidea-rosa": "img/box-blanca-cuadrada-24-rosa-clavel-orquidea.jpg",
+  "box-blanca-cuadrada-24-clavel-rosa":          "img/box-blanca-cuadrada-24-rosa-clavel-orquidea.jpg",
+  "box-blanca-cuadrada-24-orquidea-rosa":        "img/box-blanca-cuadrada-24-rosa-clavel-orquidea.jpg",
+  "box-blanca-corazon-60-rosa":                  "img/box-blanca-corazon-60-rosa-mix.jpg",
+  "box-blanca-corazon-60-mini-rosa-rosa":        "img/box-blanca-corazon-60-rosa-mix.jpg",
+  "box-blanca-corazon-60-rosa-rosa-ingles":      "img/box-blanca-corazon-60-rosa-mix.jpg",
+  "ramo-crema-24-clavel-rosa":                   "img/ramo-crema-24-rosa-clavel.jpg",
+  "ramo-crema-24-rosa-clavel":                   "img/ramo-crema-24-rosa-clavel.jpg",
+  "ramo-crema-50-rosa-ohara":                    "img/ramo-crema-50-rosa-ohara.jpg",
+  "ramo-crema-50-rosa-blanca":                   "img/ramo-crema-50-rosa-ohara.jpg"
+};
+
+var QTYS_BOX  = [12, 24, 50, 60, 100, 150, 200, 350];
+var QTYS_RAMO = [12, 24, 50, 100, 150, 200, 300, 400, 500];
+
+// NUEVO: Gamas de colores reemplazando a FLORES
+var GAMAS = {
+  "blanco":   { label:"Blanco Puro",  c1:"#f5f2ee", c2:"#dedad4", c3:"#ffffff" },
+  "romantico":{ label:"Romántico",    c1:"#a02030", c2:"#e03040", c3:"#f8b8b8" },
+  "blush":    { label:"Blush Pastel", c1:"#f8e1e7", c2:"#f3d1d9", c3:"#ffffff" },
+  "sunset":   { label:"Sunset Oro",   c1:"#ff8c42", c2:"#ffbc42", c3:"#fff2d1" },
+  "tiffany":  { label:"Tiffany",      c1:"#81d8d0", c2:"#ffffff", c3:"#f0f8f7" },
+  "vibrante": { label:"Vibrante",     c1:"#9060c0", c2:"#ff4d6d", c3:"#ffbc42" }
+};
+
+var PRECIO_BOX  = { 12:"$1,690", 24:"$2,890", 50:"$4,990", 60:"$5,590", 100:"$9,990", 150:"$12,990", 200:"$15,990", 350:"desde $19,590" };
+var PRECIO_RAMO = { 12:"$990", 24:"$1,490", 50:"$2,990", 100:"$3,990", 150:"$5,590", 200:"$7,990", 300:"$11,990", 400:"$15,990", 500:"$18,990" };
+
+// Estado inicial adaptado
+var S = {
+  tipo:"box", forma:"redonda", colorCaja:"negra",
+  envoltura:"crema", cantidad:50,
+  flores:{"blanco":1}, extras:{}
+};
+
+var envelopeOpen = false;
+
+/* ── SOBRE ── */
+function fnOpenEnvelope() {
+  if (envelopeOpen) return;
+  envelopeOpen = true;
+  var flap   = document.getElementById("env-flap");
+  var letter = document.getElementById("env-letter");
+  var seal   = document.getElementById("env-seal");
+  if (flap)   flap.classList.add("open");
+  if (seal)   seal.classList.add("hidden");
+  setTimeout(function() {
+    if (letter) letter.classList.add("open");
+  }, 300);
+}
+
+function fnCheckClose() {
+  var ta = document.getElementById("carta-text");
+  if (ta && ta.value.trim() !== "") return;
+  fnCloseEnvelope();
+}
+
+function fnCloseEnvelope() {
+  envelopeOpen = false;
+  var flap   = document.getElementById("env-flap");
+  var letter = document.getElementById("env-letter");
+  var seal   = document.getElementById("env-seal");
+  if (letter) letter.classList.remove("open");
+  setTimeout(function() {
+    if (flap) flap.classList.remove("open");
+    if (seal) seal.classList.remove("hidden");
+  }, 280);
+}
+
+function fnUpdateCarta(ta) {
+  var text     = ta.value;
+  var counter  = document.getElementById("carta-count");
+  var preview  = document.getElementById("carta-preview");
+  var previewT = document.getElementById("carta-preview-text");
+  if (counter) counter.textContent = text.length;
+  if (preview && previewT) {
+    if (text.trim() !== "") {
+      preview.style.display = "block";
+      previewT.textContent = text;
+    } else {
+      preview.style.display = "none";
+    }
+  }
+}
+
+/* ── CONSTRUCTOR ── */
+function fnIsBoxBlancaRedonda() {
+  return S.tipo === "box" && S.forma === "redonda" && S.colorCaja === "blanca";
+}
+
+function fnSetS1(btn, t) {
+  var btns = document.querySelectorAll("#s1 .obtn");
+  for (var i = 0; i < btns.length; i++) btns[i].classList.remove("sel");
+  btn.classList.add("sel");
+  S.tipo = t;
+  if (t === "box") {
+    document.getElementById("paso2-box").classList.remove("hidden");
+    document.getElementById("paso2b-box").classList.remove("hidden");
+    document.getElementById("paso2-ramo").classList.add("hidden");
+  } else {
+    document.getElementById("paso2-box").classList.add("hidden");
+    document.getElementById("paso2b-box").classList.add("hidden");
+    document.getElementById("paso2-ramo").classList.remove("hidden");
+  }
+  fnBuildQty(); fnBuildFlores(); fnRender();
+}
+
+function fnSetForma(btn, f) {
+  var btns = document.querySelectorAll("#s2box .obtn");
+  for (var i = 0; i < btns.length; i++) btns[i].classList.remove("sel");
+  btn.classList.add("sel");
+  S.forma = f;
+  fnBuildQty(); fnBuildFlores(); fnRender();
+}
+
+function fnSetColorCaja(btn, c) {
+  var btns = document.querySelectorAll("#s2color .obtn");
+  for (var i = 0; i < btns.length; i++) btns[i].classList.remove("sel");
+  btn.classList.add("sel");
+  S.colorCaja = c;
+  fnBuildQty(); fnBuildFlores(); fnRender();
+}
+
+function fnSetEnvoltura(btn, e) {
+  var btns = document.querySelectorAll("#s2ramo .obtn");
+  for (var i = 0; i < btns.length; i++) btns[i].classList.remove("sel");
+  btn.classList.add("sel");
+  S.envoltura = e;
+  fnRender();
+}
+
+function fnBuildQty() {
+  var cont = document.getElementById("s3qty");
+  var qtys = fnIsBoxBlancaRedonda() ? [60, 350] : (S.tipo === "box" ? QTYS_BOX : QTYS_RAMO);
+  cont.innerHTML = "";
+  var found = false;
+  for (var i = 0; i < qtys.length; i++) { if (qtys[i] === S.cantidad) { found = true; break; } }
+  if (!found) S.cantidad = qtys[0];
+  for (var j = 0; j < qtys.length; j++) {
+    (function(q) {
+      var b = document.createElement("button");
+      b.className = "qbtn" + (q === S.cantidad ? " sel" : "");
+      b.textContent = q + " flores";
+      b.onclick = function() {
+        var all = document.querySelectorAll(".qbtn");
+        for (var k = 0; k < all.length; k++) all[k].classList.remove("sel");
+        b.classList.add("sel"); S.cantidad = q; fnRender();
+      };
+      cont.appendChild(b);
+    })(qtys[j]);
+  }
+}
+
+// NUEVA logica para la seleccion de gamas de colores
+function fnBuildFlores() {
+  var cont = document.getElementById("s4flores");
+  cont.innerHTML = "";
+  var keys = Object.keys(GAMAS);
+  for (var i = 0; i < keys.length; i++) {
+    (function(key) {
+      var g = GAMAS[key];
+      var btn = document.createElement("button");
+      btn.className = "fbtn" + (S.flores[key] ? " sel" : "");
+      // Circulo de color como vista previa de la gama
+      btn.innerHTML = "<div style=\"width:16px;height:16px;border-radius:50%;background:"+g.c1+";border:0.5px solid #d8cdbf;margin-bottom:4px;\"></div><span>" + g.label + "</span>";
+      btn.onclick = function() {
+        // Al ser combinaciones, solo dejamos una seleccionada
+        S.flores = {}; 
+        S.flores[key] = 1; 
+        
+        var all = cont.querySelectorAll(".fbtn");
+        for (var k = 0; k < all.length; k++) all[k].classList.remove("sel");
+        btn.classList.add("sel");
+        
+        fnRender();
+      };
+      cont.appendChild(btn);
+    })(keys[i]);
+  }
+}
+
+function fnGetPhotoKey() {
+  var florKeys = Object.keys(S.flores).sort().join("-");
+  if (S.tipo === "box") return "box-" + S.colorCaja + "-" + S.forma + "-" + S.cantidad + "-" + florKeys;
+  return "ramo-" + S.envoltura + "-" + S.cantidad + "-" + florKeys;
+}
+
+function fnFindPhoto(key) {
+  if (PHOTO_MAP[key]) return PHOTO_MAP[key];
+  var parts = key.split("-");
+  for (var len = parts.length - 1; len >= 3; len--) {
+    var prefix = parts.slice(0, len).join("-");
+    var mapKeys = Object.keys(PHOTO_MAP);
+    for (var i = 0; i < mapKeys.length; i++) {
+      if (mapKeys[i].indexOf(prefix) === 0) return PHOTO_MAP[mapKeys[i]];
+    }
+  }
+  return null;
+}
+
+function fnRender() {
+  var key = fnGetPhotoKey();
+  var photoSrc = fnFindPhoto(key);
+  var realImg    = document.getElementById("real-photo");
+  var svgEl      = document.getElementById("psvg");
+  var matchBadge = document.getElementById("match-badge");
+  var liveBadge  = document.getElementById("live-badge");
+  if (!realImg || !svgEl || !matchBadge || !liveBadge) { fnUpdateInfo(); return; }
+  if (photoSrc) {
+    realImg.src = photoSrc;
+    realImg.classList.add("visible");
+    svgEl.classList.add("hidden");
+    matchBadge.classList.add("visible");
+    liveBadge.style.display = "none";
+  } else {
+    realImg.classList.remove("visible");
+    realImg.src = "";
+    svgEl.classList.remove("hidden");
+    matchBadge.classList.remove("visible");
+    liveBadge.style.display = "block";
+    fnRenderSVG();
+  }
+  fnUpdateInfo();
+}
+
+function fnRenderSVG() {
+  var svg = document.getElementById("psvg");
+  var cx = 160, base = 308;
+  var florKeys = Object.keys(S.flores);
+  // Actualizado para usar GAMAS en lugar de FLORES
+  var gamaActual = GAMAS[florKeys[0]] || GAMAS["blanco"];
+  var h = "";
+  h += "<rect x=\"0\" y=\"0\" width=\"320\" height=\"340\" fill=\"#ede6db\"/>";
+  h += "<ellipse cx=\"" + cx + "\" cy=\"" + (base+10) + "\" rx=\"95\" ry=\"14\" fill=\"#c4b090\" opacity=\".25\"/>";
+  if (S.tipo === "box") {
+    var bc = S.colorCaja==="negra"?"#1a1108":S.colorCaja==="rosa"?"#f4c8d4":"#f5f2ec";
+    var bs = S.colorCaja==="negra"?"#3a2818":S.colorCaja==="rosa"?"#d4a0b0":"#d4c8b4";
+    var tc = S.colorCaja==="negra"?"#c4a068":"#9a7a50";
+    if (S.forma==="redonda") {
+      h += "<ellipse cx=\""+cx+"\" cy=\""+(base-62)+"\" rx=\"88\" ry=\"13\" fill=\""+bc+"\" stroke=\""+bs+"\" stroke-width=\".8\"/>";
+      h += "<rect x=\""+(cx-88)+"\" y=\""+(base-62)+"\" width=\"176\" height=\"62\" fill=\""+bc+"\" stroke=\""+bs+"\" stroke-width=\".8\"/>";
+      h += "<ellipse cx=\""+cx+"\" cy=\""+base+"\" rx=\"88\" ry=\"13\" fill=\""+(S.colorCaja==="negra"?"#252010":"#f0ece2")+"\" stroke=\""+bs+"\" stroke-width=\".8\"/>";
+    } else if (S.forma==="cuadrada") {
+      h += "<rect x=\""+(cx-86)+"\" y=\""+(base-72)+"\" width=\"172\" height=\"72\" rx=\"4\" fill=\""+bc+"\" stroke=\""+bs+"\" stroke-width=\".8\"/>";
+    } else {
+      var by=base-42;
+      h += "<path d=\"M"+cx+","+(by+22)+" C"+cx+","+(by+22)+" "+(cx-76)+","+(by-28)+" "+(cx-76)+","+(by-54)+" C"+(cx-76)+","+(by-80)+" "+(cx-50)+","+(by-90)+" "+cx+","+(by-66)+" C"+(cx+50)+","+(by-90)+" "+(cx+76)+","+(by-80)+" "+(cx+76)+","+(by-54)+" C"+(cx+76)+","+(by-28)+" "+cx+","+(by+22)+" "+cx+","+(by+22)+"\" fill=\""+bc+"\" stroke=\""+bs+"\" stroke-width=\".8\"/>";
+    }
+    if (S.forma!=="corazon") {
+      h += "<text x=\""+cx+"\" y=\""+(base-35)+"\" text-anchor=\"middle\" font-family=\"Cormorant Garamond,serif\" font-size=\"10\" fill=\""+tc+"\" letter-spacing=\"2\" font-style=\"italic\">Blanca</text>";
+      h += "<text x=\""+cx+"\" y=\""+(base-24)+"\" text-anchor=\"middle\" font-family=\"Jost,sans-serif\" font-size=\"5.5\" fill=\""+(S.colorCaja==="negra"?"#9a7040":"#c4a878")+"\" letter-spacing=\"2.5\">FLOR</text>";
+    }
+  }
+  if (S.tipo==="ramo") {
+    var wc=S.envoltura==="kraft"?"#c8a870":"#f0ece4";
+    var ws=S.envoltura==="kraft"?"#a88050":"#d4c8a8";
+    h += "<polygon points=\""+(cx-70)+","+base+" "+(cx+70)+","+base+" "+(cx+84)+","+(base-68)+" "+(cx-84)+","+(base-68)+"\" fill=\""+wc+"\" opacity=\".85\"/>";
+    h += "<polygon points=\""+(cx-70)+","+base+" "+(cx+70)+","+base+" "+(cx+84)+","+(base-68)+" "+(cx-84)+","+(base-68)+"\" fill=\"none\" stroke=\""+ws+"\" stroke-width=\".5\"/>";
+    h += "<text x=\""+cx+"\" y=\""+(base-30)+"\" text-anchor=\"middle\" font-family=\"Cormorant Garamond,serif\" font-size=\"8.5\" fill=\""+(S.envoltura==="kraft"?"#6a4020":"#9a7a50")+"\" letter-spacing=\"3\" opacity=\".72\" font-style=\"italic\">Blanca</text>";
+  }
+  var stemBase = S.tipo==="ramo"?base-68:(S.forma==="corazon"?base-100:base-72);
+  for (var si=0;si<10;si++) {
+    var sa=-50+si*11.2+(Math.random()*4-2);
+    var srad=(sa*Math.PI)/180;
+    var slen=82+Math.random()*16;
+    h += "<line x1=\""+cx+"\" y1=\""+stemBase+"\" x2=\""+(cx+Math.sin(srad)*slen*.4+(Math.random()*6-3))+"\" y2=\""+(stemBase-Math.cos(srad)*slen*.2)+"\" stroke=\"#5a7840\" stroke-width=\"1.2\" opacity=\".4\"/>";
+  }
+  h += "<ellipse cx=\""+(cx-42)+"\" cy=\""+(stemBase-14)+"\" rx=\"13\" ry=\"5\" fill=\"#7aaa60\" opacity=\".5\" transform=\"rotate(-28,"+(cx-42)+","+(stemBase-14)+")\"/>";
+  h += "<ellipse cx=\""+(cx+42)+"\" cy=\""+(stemBase-12)+"\" rx=\"13\" ry=\"5\" fill=\"#5a8a45\" opacity=\".48\" transform=\"rotate(28,"+(cx+42)+","+(stemBase-12)+")\"/>";
+  var positions = fnGenPos(Math.min(S.cantidad,22),cx,stemBase-72);
+  positions.sort(function(a,b){return a.y-b.y;});
+  for (var pi=0;pi<positions.length;pi++) {
+    // Dibujamos con la paleta de la gama actual
+    h += fnDrawFlower(positions[pi].x,positions[pi].y,positions[pi].ring,gamaActual);
+  }
+  svg.innerHTML = h;
+}
+
+function fnGenPos(n,cx,cy) {
+  var pos=[]; pos.push({x:cx,y:cy,ring:0});
+  var rings=[[42,5],[76,11],[106,15],[132,20]];
+  for (var ri=0;ri<rings.length;ri++) {
+    if (pos.length>=n) break;
+    var r=rings[ri][0],cap=rings[ri][1];
+    var rem=Math.min(cap,n-pos.length);
+    var step=(2*Math.PI)/rem;
+    for (var i=0;i<rem&&pos.length<n;i++) {
+      var a=i*step+pos.length*0.3;
+      pos.push({x:cx+Math.cos(a)*r+(Math.random()*8-4),y:cy+Math.sin(a)*r*.36+(Math.random()*6-3),ring:ri+1});
+    }
+  }
+  return pos;
+}
+
+function fnDrawFlower(x,y,ring,fl) {
+  var sc=1-ring*.09,op=1-ring*.1;
+  var c1=fl.c1,c2=fl.c2,c3=fl.c3;
+  var h="";
+  h+="<circle cx=\""+x+"\" cy=\""+y+"\" r=\""+(15*sc)+"\" fill=\""+c3+"\" opacity=\""+(op*.38)+"\"/>";
+  h+="<circle cx=\""+(x-2*sc)+"\" cy=\""+(y-2*sc)+"\" r=\""+(9*sc)+"\" fill=\""+c2+"\" opacity=\""+(op*.78)+"\"/>";
+  h+="<circle cx=\""+(x+3*sc)+"\" cy=\""+(y-1*sc)+"\" r=\""+(8*sc)+"\" fill=\""+c1+"\" opacity=\""+(op*.72)+"\"/>";
+  h+="<circle cx=\""+x+"\" cy=\""+(y+2*sc)+"\" r=\""+(7*sc)+"\" fill=\""+c2+"\" opacity=\""+(op*.68)+"\"/>";
+  h+="<circle cx=\""+x+"\" cy=\""+y+"\" r=\""+(4*sc)+"\" fill=\""+c1+"\" opacity=\""+op+"\"/>";
+  return h;
+}
+
+function fnUpdateInfo() {
+  var florKeys=Object.keys(S.flores);
+  var florLabel=florKeys.map(function(k){return GAMAS[k]?GAMAS[k].label:k;}).join(", ");
+  var titulo="";
+  if (S.tipo==="box") {
+    var fmap={redonda:"cilindrica",cuadrada:"cuadrada",corazon:"corazon"};
+    var cmap={negra:"negra",blanca:"blanca",rosa:"rosa"};
+    titulo="Flower Box "+fmap[S.forma]+" "+cmap[S.colorCaja];
+  } else {
+    titulo="Ramo envoltura "+(S.envoltura==="kraft"?"kraft":"crema");
+  }
+  document.getElementById("pn").textContent=titulo;
+
+  var carta=document.getElementById("carta-text");
+  var cartaText=carta?carta.value.trim():"";
+
+  document.getElementById("pd").textContent=S.cantidad+" flores (Gama: "+florLabel+")"+(cartaText?" + dedicatoria personalizada":"")+". Hecho a mano, entrega mismo dia en Cancun.";
+
+  var chips=[S.tipo==="box"?"Box "+S.forma:"Ramo",S.cantidad+" flores"];
+  for (var i=0;i<florKeys.length;i++){if(GAMAS[florKeys[i]])chips.push("Gama: " + GAMAS[florKeys[i]].label);}
+  if (cartaText) chips.push("Carta personalizada");
+
+  document.getElementById("pc").innerHTML=chips.map(function(c){return "<span class=\"pc\">"+c+"</span>";}).join("");
+  var priceMap=S.tipo==="box"?PRECIO_BOX:PRECIO_RAMO;
+  document.getElementById("pp").textContent=priceMap[S.cantidad]||"Consultar";
+}
+
+function fnSendWA() {
+  var florLabel=Object.keys(S.flores).map(function(k){return GAMAS[k]?GAMAS[k].label:k;}).join(", ");
+  var tipo=S.tipo==="box"?"Flower Box "+S.forma+" "+S.colorCaja:"Ramo "+S.envoltura;
+  var carta=document.getElementById("carta-text");
+  var cartaText=carta?carta.value.trim():"";
+  var msg="Hola! Me interesa este arreglo de Flor Blanca:\n- Tipo: "+tipo+"\n- Flores: "+S.cantidad+" (Gama: "+florLabel+")"+(cartaText?"\n- Dedicatoria: "+cartaText:"")+"\nEsta disponible?";
+  window.open("https://wa.me/529987666959?text="+encodeURIComponent(msg));
+}
+
+function fnShowCat(tab,id) {
+  var tabs=document.querySelectorAll(".ctab");
+  for (var i=0;i<tabs.length;i++) tabs[i].classList.remove("act");
+  tab.classList.add("act");
+  var cats=["boxes","ramos","corazones","petite"];
+  for (var j=0;j<cats.length;j++) {
+    var el=document.getElementById("cat-"+cats[j]);
+    if (el) { if(cats[j]===id){el.classList.remove("hidden");}else{el.classList.add("hidden");} }
+  }
+}
+
+/* ── CARRITO ── */
+var cartItems = [];
+var cartOpen  = false;
+
+function fnAddToCart() {
+  var florKeys  = Object.keys(S.flores);
+  var florLabel = florKeys.map(function(k){ return GAMAS[k] ? GAMAS[k].label : k; }).join(", ");
+  var fmap = { redonda:"cilindrica", cuadrada:"cuadrada", corazon:"corazon" };
+  var cmap = { negra:"negra", blanca:"blanca", rosa:"rosa" };
+  var titulo = S.tipo === "box"
+    ? "Flower Box " + fmap[S.forma] + " " + cmap[S.colorCaja]
+    : "Ramo envoltura " + (S.envoltura === "kraft" ? "kraft" : "crema");
+
+  var priceMap  = S.tipo === "box" ? PRECIO_BOX : PRECIO_RAMO;
+  var priceText = priceMap[S.cantidad] || "Consultar";
+  var priceNum  = parseInt((priceText.replace(/[^0-9]/g,""))) || 0;
+
+  var carta = document.getElementById("carta-text");
+  var cartaText = carta ? carta.value.trim() : "";
+
+  var photoSrc = fnFindPhoto(fnGetPhotoKey());
+
+  var item = {
+    id:        Date.now(),
+    titulo:    titulo,
+    flores:    S.cantidad + " flores (Gama: " + florLabel + ")",
+    precio:    priceText,
+    precioNum: priceNum,
+    carta:     cartaText,
+    foto:      photoSrc || ""
+  };
+
+  cartItems.push(item);
+  fnRenderCart();
+
+  /* animacion badge */
+  var fab = document.getElementById("cart-fab");
+  if (fab) {
+    fab.classList.remove("bounce");
+    void fab.offsetWidth;
+    fab.classList.add("bounce");
+  }
+
+  /* abrir panel */
+  fnOpenCart();
+}
+
+function fnToggleCart() {
+  if (cartOpen) { fnCloseCartPanel(); } else { fnOpenCart(); }
+}
+
+function fnOpenCart() {
+  cartOpen = true;
+  document.getElementById("cart-panel").classList.add("open");
+}
+
+function fnCloseCartPanel() {
+  cartOpen = false;
+  document.getElementById("cart-panel").classList.remove("open");
+}
+
+function fnRemoveItem(id) {
+  cartItems = cartItems.filter(function(i){ return i.id !== id; });
+  fnRenderCart();
+  if (cartItems.length === 0) fnCloseCartPanel();
+}
+
+function fnClearCart() {
+  cartItems = [];
+  fnRenderCart();
+  fnCloseCartPanel();
+}
+
+function fnRenderCart() {
+  var badge    = document.getElementById("cart-badge");
+  var itemsCont= document.getElementById("cart-items");
+  var footer   = document.getElementById("cart-footer");
+  var totalEl  = document.getElementById("cart-total");
+  if (!badge || !itemsCont || !footer || !totalEl) return;
+
+  /* badge */
+  if (cartItems.length > 0) {
+    badge.textContent = cartItems.length;
+    badge.classList.add("show");
+  } else {
+    badge.classList.remove("show");
+  }
+
+  /* items */
+  itemsCont.innerHTML = "";
+  if (cartItems.length === 0) {
+    var emp = document.createElement("p");
+    emp.className = "cart-empty";
+    emp.textContent = "Tu carrito esta vacio";
+    itemsCont.appendChild(emp);
+    footer.style.display = "none";
+    return;
+  }
+
+  footer.style.display = "block";
+  var total = 0;
+
+  cartItems.forEach(function(item) {
+    total += item.precioNum;
+    var div = document.createElement("div");
+    div.className = "cart-item";
+    var iconHtml = item.foto
+      ? "<img src=\"" + item.foto + "\" alt=\"\"/>"
+      : "&#127801;";
+    div.innerHTML =
+      "<div class=\"cart-item-icon\">" + iconHtml + "</div>" +
+      "<div class=\"cart-item-info\">" +
+        "<p class=\"cart-item-name\">" + item.titulo + "</p>" +
+        "<p class=\"cart-item-detail\">" + item.flores + "</p>" +
+        (item.carta ? "<p class=\"cart-item-carta\">&#9993; " + item.carta.substring(0,50) + (item.carta.length > 50 ? "..." : "") + "</p>" : "") +
+        "<p class=\"cart-item-price\">" + item.precio + "</p>" +
+      "</div>" +
+      "<button class=\"cart-item-del\" onclick=\"fnRemoveItem(" + item.id + ")\">&#10005;</button>";
+    itemsCont.appendChild(div);
+  });
+
+  totalEl.textContent = total > 0 ? "$" + total.toLocaleString() + " MXN" : "Consultar";
+}
+
+function fnCartSendWA() {
+  if (cartItems.length === 0) return;
+  var lines = "Hola! Me interesan estos arreglos de Flor Blanca:\n\n";
+  cartItems.forEach(function(item, idx) {
+    lines += (idx + 1) + ". " + item.titulo + "\n";
+    lines += "   " + item.flores + "\n";
+    lines += "   Precio: " + item.precio + "\n";
+    if (item.carta) lines += "   Dedicatoria: " + item.carta + "\n";
+    lines += "\n";
+  });
+  lines += "Estan disponibles?";
+  window.open("https://wa.me/529987666959?text=" + encodeURIComponent(lines));
+}
+
+/* ── SLIDESHOW HERO ── */
+var FOTOS = [
+  "img/box-blanca-corazon-60-rosa-mix.jpg",
+  "img/box-blanca-cuadrada-24-rosa-clavel-orquidea.jpg",
+  "img/box-blanca-redonda-50-rosa-blanca.jpg",
+  "img/box-blanca-redonda-60-rosa-orquidea.jpg",
+  "img/box-blanca-redonda-350-rosa-mix.jpg",
+  "img/box-negra-redonda-50-rosa-blanca.jpg",
+  "img/box-negra-redonda-100-rosa-roja.jpg",
+  "img/ramo-crema-24-rosa-clavel.jpg",
+  "img/ramo-crema-50-rosa-ohara.jpg"
+];
+
+var slideActual = 0;
+
+function fnInitSlideshow() {
+  var container = document.getElementById("heroSlideshow");
+  if (!container) return;
+
+  /* mezclar orden aleatoriamente */
+  for (var s = FOTOS.length - 1; s > 0; s--) {
+    var r = Math.floor(Math.random() * (s + 1));
+    var t = FOTOS[s]; FOTOS[s] = FOTOS[r]; FOTOS[r] = t;
+  }
+
+  /* crear un slide por cada foto */
+  container.innerHTML = "";
+  for (var i = 0; i < FOTOS.length; i++) {
+    var div = document.createElement("div");
+    div.className = "slide" + (i === 0 ? " active" : "");
+    var img = document.createElement("img");
+    img.src = FOTOS[i];
+    img.alt = "Flor Blanca";
+    div.appendChild(img);
+    container.appendChild(div);
+  }
+
+  /* loop automatico cada 3.5 segundos */
+  setInterval(function() {
+    var slides = document.querySelectorAll("#heroSlideshow .slide");
+    if (!slides || slides.length === 0) return;
+    if (slideActual >= slides.length) slideActual = 0;
+    slides[slideActual].classList.remove("active");
+    slideActual = (slideActual + 1) % slides.length;
+    slides[slideActual].classList.add("active");
+  }, 3500);
+}
+
+fnBuildQty();
+fnBuildFlores();
+fnRender();
+fnRenderCart();
+
+window.addEventListener("load", function() {
+  var FOTOS = [
+    "img/box-blanca-corazon-60-rosa-mix.jpg",
+    "img/box-blanca-cuadrada-24-rosa-clavel-orquidea.jpg",
+    "img/box-blanca-redonda-50-rosa-blanca.jpg",
+    "img/box-blanca-redonda-60-rosa-orquidea.jpg",
+    "img/box-blanca-redonda-350-rosa-mix.jpg",
+    "img/box-negra-redonda-50-rosa-blanca.jpg",
+    "img/box-negra-redonda-100-rosa-roja.jpg",
+    "img/ramo-crema-24-rosa-clavel.jpg",
+    "img/ramo-crema-50-rosa-ohara.jpg"
+  ];
+
+  /* mezclar */
+  for (var s = FOTOS.length - 1; s > 0; s--) {
+    var rr = Math.floor(Math.random() * (s + 1));
+    var tt = FOTOS[s]; FOTOS[s] = FOTOS[rr]; FOTOS[rr] = tt;
+  }
+
+  var container = document.getElementById("heroSlideshow");
+  if (!container) return;
+  container.innerHTML = "";
+
+  /* crear slides */
+  for (var i = 0; i < FOTOS.length; i++) {
+    var div = document.createElement("div");
+    div.className = "slide" + (i === 0 ? " active" : "");
+    var img = document.createElement("img");
+    img.src = FOTOS[i];
+    img.alt = "Flor Blanca";
+    div.appendChild(img);
+    container.appendChild(div);
+  }
+
+  /* autoplay */
+  var current = 0;
+  setInterval(function() {
+    var all = container.querySelectorAll(".slide");
+    if (!all || all.length < 2) return;
+    all[current].classList.remove("active");
+    current = current + 1 >= all.length ? 0 : current + 1;
+    all[current].classList.add("active");
+  }, 3500);
+});
+</script>
+<button class="cart-fab" id="cart-fab" onclick="fnToggleCart()">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+    <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/>
+    <line x1="3" y1="6" x2="21" y2="6"/>
+    <path d="M16 10a4 4 0 01-8 0"/>
+  </svg>
+  <span class="cart-badge" id="cart-badge">0</span>
+</button>
+
+<div class="cart-panel" id="cart-panel">
+  <div class="cart-panel-header">
+    <p class="cart-panel-title">Tu carrito</p>
+    <button class="cart-panel-close" onclick="fnToggleCart()">&#10005;</button>
+  </div>
+  <div class="cart-items" id="cart-items">
+    <p class="cart-empty" id="cart-empty">Tu carrito esta vacio</p>
+  </div>
+  <div class="cart-footer" id="cart-footer" style="display:none;">
+    <div class="cart-total-row">
+      <span class="cart-total-label">Total estimado</span>
+      <span class="cart-total-price" id="cart-total">$0</span>
+    </div>
+    <button class="cart-wa-btn" onclick="fnCartSendWA()">Confirmar por WhatsApp</button>
+    <button class="cart-clear-btn" onclick="fnClearCart()">Vaciar carrito</button>
+  </div>
+</div>
+</body>
+</html>
